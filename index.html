@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Evacuation Route Planner (Risk-Aware Dijkstra)</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Evacuation Route Planner (Risk-Aware Dijkstra)</h1>
+
+<form method="POST">
+    <button type="submit">Find Safest Route</button>
+</form>
+
+{% if path %}
+    <h2>Best Path: {{ path }}</h2>
+    <h3>Total Cost: {{ cost }}</h3>
+
+    <h3>Step-by-Step Breakdown:</h3>
+    <table border="1" align="center">
+        <tr>
+            <th>From</th>
+            <th>To</th>
+            <th>Distance</th>
+            <th>Risk</th>
+            <th>Cost</th>
+        </tr>
+
+        {% for step in steps %}
+        <tr>
+            <td>{{ step.from }}</td>
+            <td>{{ step.to }}</td>
+            <td>{{ step.distance }}</td>
+            <td>{{ step.risk }}</td>
+            <td>{{ step.cost }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+
+</body>
+</html>
